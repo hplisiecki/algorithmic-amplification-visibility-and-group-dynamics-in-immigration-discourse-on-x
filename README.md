@@ -27,7 +27,7 @@ Input data, the derived analytical dataset, and saved results are not included. 
 Use Python 3.12 and R 4.6.1. Run commands from this directory. `Rscript` must be on the PATH.
 
 ```sh
-python -m venv .venv
+python -m venv .venv 
 ```
 
 Activate the environment with `source .venv/bin/activate` on Linux/macOS, or `.venv\Scripts\Activate.ps1` in Windows PowerShell. Then install the packages and download the fixed encoder snapshot:
