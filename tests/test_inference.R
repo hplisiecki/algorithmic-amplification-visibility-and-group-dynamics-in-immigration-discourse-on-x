@@ -1,0 +1,23 @@
+args <- commandArgs(trailingOnly=FALSE)
+script <- sub("^--file=", "", args[grepl("^--file=", args)][1])
+root <- normalizePath(file.path(dirname(script), ".."), winslash="/")
+setwd(root)
+.libPaths(c(file.path(root, ".r-library"), .libPaths()))
+library(lme4)
+library(clubSandwich)
+source("analysis/inference.R")
+model <- lmer(Reaction ~ Days + (1|Subject), sleepstudy, REML=FALSE)
+covariance <- vcovCR(model, type="CR2")
+reference <- coef_test(model, vcov=covariance, test="Satterthwaite")
+actual <- cluster_inference(model, "reaction")$table
+stopifnot(max(abs(actual$df-reference$df_Satt)) < 1e-8,
+          max(abs(actual$p-reference$p_Satt)) < 1e-10)
+# Check a non-coordinate contrast by expressing it as a model coefficient.
+transformed <- transform(sleepstudy, shifted_days=Days-2)
+shifted <- lmer(Reaction ~ shifted_days + (1|Subject), transformed, REML=FALSE)
+shift_reference <- coef_test(shifted, vcov=vcovCR(shifted, type="CR2"), test="Satterthwaite")
+inference <- cluster_inference(model, "reaction")
+contrast <- c(1,2)
+actual_df <- satterthwaite_df(inference$working, contrast)
+stopifnot(abs(actual_df-shift_reference$df_Satt[1]) < 1e-8)
+cat("CR2 coefficient and contrast checks passed.\n")

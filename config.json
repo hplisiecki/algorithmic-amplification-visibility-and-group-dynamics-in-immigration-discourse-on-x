@@ -1,0 +1,16 @@
+{
+  "seed": 2137,
+  "frames": [
+    "hero",
+    "victim",
+    "threat"
+  ],
+  "diagnostics": {
+    "simulations": 1000,
+    "seed": 42
+  },
+  "inference": {
+    "confidence_level": 0.95,
+    "covariance": "CR2"
+  }
+}

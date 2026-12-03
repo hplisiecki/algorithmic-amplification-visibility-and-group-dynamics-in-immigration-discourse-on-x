@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.r-library/
+.Rhistory
+.RData
+data/
+cache/
+results/
+logs/
